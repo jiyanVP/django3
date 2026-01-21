@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Food Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{
+    background:linear-gradient(135deg,#141e30,#243b55);
+    font-family:Poppins;
+    color:#fff;
+}
+.form-box{
+    width:500px;
+    margin:80px auto;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(25px);
+    padding:50px;
+    border-radius:30px;
+}
+h2{text-align:center;margin-bottom:30px}
+input,textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:14px;
+    outline:none;
+    font-size:1rem;
+}
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#00f260,#0575e6);
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+}
+button:hover{opacity:.9}
+</style>
+</head>
+
+<body>
+<div class="form-box">
+<h2>{% if food %}Update Food{% else %}Create Food{% endif %}</h2>
+
+<form method="post">
+{% csrf_token %}
+<input name="tittle" placeholder="Food name" value="{{ food.tittle|default:'' }}">
+<input name="created_region" placeholder="Region" value="{{ food.created_region|default:'' }}">
+<input type="number" name="price" placeholder="Price" value="{{ food.price|default:'' }}">
+<input name="tarkibi" placeholder="Ingredients" value="{{ food.tarkibi|default:'' }}">
+<textarea name="desc" placeholder="Description">{{ food.desc|default:'' }}</textarea>
+<button type="submit">Save</button>
+</form>
+</div>
+</body>
+</html>
